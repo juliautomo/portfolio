@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Julia Utomo — Business Analytics, Product &amp; AI Solutions</title>
-<meta name="description" content="Julia Utomo is a Jakarta-based business and data analyst with experience in product management, process improvement and AI-powered solutions. Former Kearney consultant, Product Owner at Anteraja and Product Manager at GudangAda.">
+<title>Julia Utomo — Business Analyst | Product &amp; AI Solutions</title>
+<meta name="description" content="Julia Utomo is a Jakarta-based business analyst working across data and BI, AI and automation, and product and business improvement. Former Kearney consultant, Product Owner at Anteraja and Product Manager at GudangAda.">
 <meta name="author" content="Julia Utomo">
 <link rel="canonical" href="https://portfolio-julia-utomo.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Julia Utomo — Business Analytics, Product &amp; AI Solutions">
-<meta property="og:description" content="Turning business challenges into practical solutions with business analysis, product management and AI-powered tools.">
+<meta property="og:title" content="Julia Utomo — Business Analyst | Product &amp; AI Solutions">
+<meta property="og:description" content="Turning complexity into clear decisions — with data, streamlined processes, and practical solutions.">
 <meta property="og:url" content="https://portfolio-julia-utomo.vercel.app/">
 <meta property="og:image" content="https://portfolio-julia-utomo.vercel.app/profile.jpeg">
 <meta name="twitter:card" content="summary">
@@ -288,6 +288,53 @@
 
   .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 14px; font-size: 14px; font-weight: 500; cursor: pointer; }
 
+  /* ---------- About: pillars ---------- */
+  .about-grid.about-grid { grid-template-areas: "side main"; }
+  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); padding-top: var(--s3); }
+  .pillar h4 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+  .pillar p { margin-top: var(--s1); font-size: 14px; color: var(--text-2); }
+  .pillar ul { margin-top: 12px; }
+  .pillar li { font-size: 14px; padding: 6px 0; border-top: 1px solid var(--line); }
+  .tools .k, .cat-links .k { display: block; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); margin-bottom: 4px; }
+  .tools { margin-top: var(--s4); font-size: 14px; line-height: 1.7; color: var(--text); }
+
+  /* ---------- Featured projects ---------- */
+  .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8) var(--s6); }
+  .feat .shot { aspect-ratio: 16 / 10; }
+  .shot img { position: static; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .feat-meta { margin-top: var(--s3); display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+  .type-tag { border: 1px solid var(--line); border-radius: 4px; padding: 1px 8px; letter-spacing: .04em; color: var(--text); text-transform: none; font-size: 12px; }
+  .feat h3 { margin-top: 10px; font-size: clamp(20px, 2vw, 24px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+  .feat p.desc { margin-top: var(--s1); color: var(--text-2); font-size: 15px; max-width: 52ch; }
+  .feat .text-link { margin-top: 12px; }
+  .cat-links { margin-top: var(--s8); padding-top: var(--s3); border-top: 1px solid var(--line); }
+  .cat-links ul { display: flex; flex-wrap: wrap; gap: 4px var(--s4); }
+  .cat-links a { font-size: 16px; font-weight: 500; text-decoration: none; padding: 8px 0; display: inline-block; }
+  .cat-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .cat-links .n { color: var(--text-2); font-weight: 400; }
+  .work .feat-meta { margin-top: var(--s2); }
+  .work .work-kind { margin-top: 2px; font-size: 13px; color: var(--text-2); }
+
+  /* ---------- Career ---------- */
+  .achievements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); margin-bottom: var(--s8); }
+  .achievement { border-top: 1px solid var(--text); padding-top: var(--s3); display: flex; flex-direction: column; }
+  .ach-value { font-size: clamp(44px, 5vw, 60px); font-weight: 700; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ach-label { margin-top: 12px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .achievement p { margin-top: var(--s1); font-size: 15px; color: var(--text-2); }
+  .ach-org { margin-top: var(--s2); font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+  .career-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--s8); }
+  .sub-label { font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding-bottom: var(--s2); border-bottom: 1px solid var(--line); }
+  .job { padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+  .job-head { display: flex; justify-content: space-between; gap: var(--s3); align-items: baseline; }
+  .job h4 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .job-role { font-size: 15px; color: var(--text-2); margin-top: 2px; }
+  .job ul { margin-top: 12px; display: grid; gap: 6px; }
+  .job ul li { position: relative; padding-left: 18px; font-size: 15px; color: var(--text-2); }
+  .job ul li::before { content: "–"; position: absolute; left: 0; color: var(--text-2); }
+  .date { font-size: 14px; color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .side-text { padding-top: 12px; font-size: 15px; }
+  .cv-btn { margin-top: var(--s4); }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 1279px) {
     :root { --gutter: 32px; }
@@ -299,6 +346,8 @@
   @media (max-width: 1023px) {
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pillars { grid-template-columns: 1fr; gap: var(--s3); }
+    .career-grid { grid-template-columns: 1fr; gap: var(--s6); }
     .contact-grid { grid-template-columns: 1fr; gap: var(--s6); }
   }
   @media (max-width: 767px) {
@@ -314,6 +363,10 @@
     .nav-links.open { display: flex; }
     .nav-links a { display: block; font-size: 16px; padding: 14px 0; border-top: 1px solid var(--line); color: var(--text); }
     .services { grid-template-columns: 1fr; }
+    .featured { grid-template-columns: 1fr; gap: var(--s6); }
+    .achievements { grid-template-columns: 1fr; gap: var(--s4); margin-bottom: var(--s6); }
+    .job-head { flex-direction: column; gap: 4px; }
+    .job h4 { font-size: 20px; }
     .pager-word { display: none; }
     .form-row { grid-template-columns: 1fr; }
     .about-photo { width: 128px; height: 128px; }
@@ -325,7 +378,7 @@
     .project-info { grid-template-columns: 36px minmax(0, 1fr); }
     .project .shot { order: 2; }
     .work-grid { grid-template-columns: 1fr; gap: var(--s6); }
-    .about-grid { grid-template-columns: 1fr; grid-template-areas: "side" "main" "exp" "edu"; gap: var(--s4); }
+    .about-grid { grid-template-columns: 1fr; grid-template-areas: "side" "main"; gap: var(--s4); }
     .about-edu { padding-right: 0; }
     .caps { grid-template-columns: 1fr; }
     .timeline li { grid-template-columns: 1fr; }
@@ -350,9 +403,9 @@
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#projects">Projects</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#career">Career</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -360,212 +413,216 @@
 
 <main id="main">
 
-
   <!-- ================= HERO ================= -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="container"><div class="hero-inner">
-    <p class="label">Business Analytics · Product · AI Solutions</p>
-    <h1 id="hero-title">Turning business challenges into practical solutions.</h1>
-    <p class="hero-sub">I combine business analysis, product management, and AI-powered tools to help businesses improve processes, drive efficiency, and make better decisions.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
-      <a class="text-link" href="#about"><span>About me</span><span class="arrow" aria-hidden="true">→</span></a>
-    </div>
+      <p class="label">Business Analyst | Product &amp; AI Solutions</p>
+      <h1 id="hero-title">Turning complexity into clear decisions.</h1>
+      <p class="hero-sub">I help organisations cut through complexity — with data, streamlined processes, and practical solutions.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#career"><span>View my career</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
     </div></div>
   </section>
 
-  <!-- ================= SERVICES ================= -->
-  <section class="section" id="services" aria-labelledby="services-title">
-    <div class="container">
-      <div class="section-head"><h2 id="services-title">Services</h2></div>
-      <div class="services">
-        <article class="service">
-          <h3>Business Intelligence</h3>
-          <p>Turn scattered business data into executive dashboards and actionable insights.</p>
-          <p class="stack">Executive dashboards · KPI reporting · Power BI · Looker Studio · Excel automation</p>
-        </article>
-        <article class="service">
-          <h3>AI Business Solutions</h3>
-          <p>Build AI-powered assistants and internal tools that automate repetitive work.</p>
-          <p class="stack">AI Analyst · Claude AI · ChatGPT · AI Agents · Workflow automation</p>
-        </article>
-        <article class="service">
-          <h3>Data Analytics</h3>
-          <p>Analyse trends, identify opportunities, and uncover actionable business insights.</p>
-          <p class="stack">Sales analysis · Financial reporting · Inventory analytics · Marketing analytics · Forecasting</p>
-        </article>
-        <article class="service">
-          <h3>Process Improvement</h3>
-          <p>Streamline workflows and eliminate manual processes using automation.</p>
-          <p class="stack">Business process mapping · SOP optimisation · Apps Script · Tool integrations · Operational efficiency</p>
-        </article>
-        <article class="service">
-          <h3>Custom Internal Tools</h3>
-          <p>Build tailored web applications to support your team's daily operations.</p>
-          <p class="stack">Internal portals · Dashboards · Web Applications · Lovable · Vercel</p>
-        </article>
-        <article class="service">
-          <h3>Product &amp; Business Strategy</h3>
-          <p>Translate business problems into practical digital solutions.</p>
-          <p class="stack">Requirements gathering · Product strategy · Market research · User stories · Gap analysis</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SELECTED PROJECTS =================
-       Each project: text on the left, media on the right.
-       To swap a project's media, change data-media (lightbox) and the <video>/<img> src. -->
-  <section class="section" id="projects" aria-labelledby="projects-title">
-    <div class="container">
-      <div class="section-head"><h2 id="projects-title">Selected projects</h2></div>
-
-      <!-- Project 01 -->
-      <article class="project">
-        <div class="project-info">
-          <span class="project-num">01</span>
-          <div>
-            <p class="label">Web Development</p>
-            <h3>E-Learning Platform</h3>
-            <p class="project-cat">Education · Website</p>
-            <p class="project-desc">Skills-based e-learning platform with a multi-page layout — course catalog, progress tracking, and assessment modules built for learners who want a clear path from skill gaps to outcomes.</p>
-            <button class="text-link open-media" type="button" data-target="shot-01"><span>Watch demo</span><span class="arrow" aria-hidden="true">→</span></button>
-          </div>
-        </div>
-        <button class="shot work-media" id="shot-01" type="button" data-media='["website-skillpath.mp4"]' data-title="E-Learning Platform" aria-label="Open demo: E-Learning Platform">
-          <video src="website-skillpath.mp4#t=0.1" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-          <span class="work-tag">Video</span>
-        </button>
-      </article>
-
-      <!-- Project 02 -->
-      <article class="project">
-        <div class="project-info">
-          <span class="project-num">02</span>
-          <div>
-            <p class="label">AI Tool</p>
-            <h3>Marketing Agent</h3>
-            <p class="project-cat">AI Automation · Marketing</p>
-            <p class="project-desc">AI agent handling end-to-end marketing workflows — content generation, campaign planning, and scheduling. Built to help small teams move faster without a dedicated marketing hire.</p>
-            <button class="text-link open-media" type="button" data-target="shot-02"><span>Watch demo</span><span class="arrow" aria-hidden="true">→</span></button>
-          </div>
-        </div>
-        <button class="shot work-media" id="shot-02" type="button" data-media='["ai-marketing-demo.mp4"]' data-title="Marketing Agent" aria-label="Open demo: Marketing Agent">
-          <video src="ai-marketing-demo.mp4#t=0.1" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-          <span class="work-tag">Video</span>
-        </button>
-      </article>
-
-      <!-- Project 03 -->
-      <article class="project">
-        <div class="project-info">
-          <span class="project-num">03</span>
-          <div>
-            <p class="label">AI App</p>
-            <h3>Innovation Analytics Dashboard</h3>
-            <p class="project-cat">AI · Data Analytics</p>
-            <p class="project-desc">Full-stack analytics app built with AI — multi-page dashboard with Sankey diagrams, use-gap analysis, and AI-generated insights, all filterable by center, country, and funding source.</p>
-            <button class="text-link open-media" type="button" data-target="shot-03"><span>Watch demo</span><span class="arrow" aria-hidden="true">→</span></button>
-          </div>
-        </div>
-        <button class="shot work-media" id="shot-03" type="button" data-media='["lovable-short.mp4"]' data-title="Innovation Analytics Dashboard" aria-label="Open demo: Innovation Analytics Dashboard">
-          <video src="lovable-short.mp4#t=0.1" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-          <span class="work-tag">Video</span>
-        </button>
-      </article>
-    </div>
-  </section>
-
-  <!-- ================= MORE WORK (3 on home, rest on work.html) ================= -->
-  <section class="section" id="work" aria-labelledby="work-title">
-    <div class="container">
-      <div class="section-head head-row">
-        <div>
-          <h2 id="work-title">More work</h2>
-          <p>Dashboards, AI tools and web builds. Select any item for a closer look.</p>
-        </div>
-        <a class="text-link" href="work.html"><span>Show all work (15)</span><span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <div class="work-grid">
-        <article class="work" data-tool="looker">
-          <button class="work-media" type="button" data-media="[&quot;GDS Looker/Google Ads 1 - Looker Studio.png&quot;, &quot;GDS Looker/Google Ads 2 - Looker Studio.png&quot;]" data-title="Marketing Dashboard" aria-label="Open preview: Marketing Dashboard"><img src="GDS Looker/Google Ads 1 - Looker Studio.png" alt="Google Ads Overview" loading="lazy"><span class="work-tag">2 images</span></button>
-          <p class="work-cat">Looker Studio · Digital Marketing</p>
-          <h3>Marketing Dashboard</h3>
-          <p>End-to-end marketing dashboard covering site traffic, audience behaviour, and Google Ads performance — giving teams a single view to track spend, conversions, and channel effectiveness.</p>
-        </article>
-        <article class="work" data-tool="ai">
-          <button class="work-media" type="button" data-media="[&quot;simplifyingleads.mp4&quot;]" data-title="AI Lead Generator" aria-label="Open preview: AI Lead Generator"><video src="simplifyingleads.mp4#t=0.1" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="work-tag">Video</span></button>
-          <p class="work-cat">AI Tool</p>
-          <h3>AI Lead Generator</h3>
-          <p>End-to-end lead generation tool — finds target companies, discovers contact emails, drafts personalised outreach, and sends directly via Gmail. Built to turn hours of manual prospecting into minutes.</p>
-        </article>
-        <article class="work" data-tool="looker">
-          <button class="work-media" type="button" data-media="[&quot;leads-tracker-demo.mp4&quot;]" data-title="Leads Tracker" aria-label="Open preview: Leads Tracker"><video src="leads-tracker-demo.mp4#t=0.1" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="work-tag">Video</span></button>
-          <p class="work-cat">Looker Studio · CRM &amp; Sales</p>
-          <h3>Leads Tracker</h3>
-          <p>Sales leads dashboard tracking total leads, conversion rates, and pipeline health — with breakdowns by status and location so sales teams can prioritise follow-ups at a glance.</p>
-        </article>
-      </div>
-      <p class="disclaimer">All dashboards use dummy data or have been redacted for client confidentiality.</p>
-    </div>
-  </section>
-
-  <!-- ================= ABOUT ================= -->
+  <!-- ================= ABOUT + WHAT I DO ================= -->
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="container about-grid">
       <div class="about-side">
         <h2 class="label" id="about-title">About</h2>
-        <!-- ASSET: profile photo (reuses profile.jpeg) -->
         <img class="about-photo" src="profile.jpeg" alt="Portrait of Julia Utomo" width="168" height="168" loading="lazy">
       </div>
       <div class="about-main">
-        <p class="about-intro">I help organisations cut through complexity with data, streamlined processes, and practical solutions.</p>
-        <p class="about-body">I'm a business and data analyst based in Jakarta. I started in management consulting at Kearney, then moved into product roles at Anteraja and GudangAda, building logistics and supply-chain products. Since 2023 I've worked independently with clients in financial services, non-profit, food &amp; beverage, manufacturing and real estate.</p>
+        <p class="about-intro">Business analyst with a background in management consulting and product management.</p>
+        <p class="about-body">I started at Kearney, working on strategy and operational improvement for state-owned enterprises, then led products at Anteraja and GudangAda across logistics and supply chain. Since 2023 I've worked independently with clients in financial services, non-profit, food &amp; beverage, manufacturing and property, building dashboards and reports, automation projects and AI-assisted applications.</p>
 
-      </div>
-      <div class="about-exp">
         <div class="about-block">
-          <h3>Experience</h3>
-          <ol class="timeline">
-            <li>
-              <div><h4>Business / Data Analyst</h4><div class="org">Independent · Freelance</div></div>
-              <span class="date">Nov 2023 — Present</span>
-              <p>Dashboards, reporting automation and AI-powered tools for clients across five industries.</p>
+          <h3>What I do</h3>
+          <div class="pillars">
+            <article class="pillar">
+              <h4>Data &amp; Business Intelligence</h4>
+              <p>Turn scattered business data into dashboards and actionable insights.</p>
+              <ul>
+                <li>Business intelligence</li>
+                <li>Data analytics</li>
+                <li>Dashboards and reporting</li>
+              </ul>
+            </article>
+            <article class="pillar">
+              <h4>AI &amp; Automation</h4>
+              <p>Build AI-powered assistants and internal tools that automate repetitive work.</p>
+              <ul>
+                <li>AI business solutions</li>
+                <li>Workflow automation</li>
+                <li>AI agents</li>
+                <li>Custom internal tools</li>
+              </ul>
+            </article>
+            <article class="pillar">
+              <h4>Product &amp; Business Improvement</h4>
+              <p>Translate business problems into practical digital solutions.</p>
+              <ul>
+                <li>Product management</li>
+                <li>Business process improvement</li>
+                <li>Product strategy</li>
+                <li>Operational efficiency</li>
+              </ul>
+            </article>
+          </div>
+          <p class="tools"><span class="k">Tools</span> Power BI · SQL · Looker Studio · Tableau · Excel · Google Sheets · Google Apps Script · Claude · ChatGPT · Lovable</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-head head-row">
+        <div>
+          <h2 id="projects-title">Featured projects</h2>
+          <p>Client work and my own products across AI, analytics and web applications.</p>
+        </div>
+        <a class="text-link" href="work.html"><span>View all projects (15)</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="featured">
+        <article class="feat">
+          <button class="shot work-media" type="button" data-media="[&quot;website-klaud.mp4&quot;]" data-title="E-Learning Platform (Klaud)" aria-label="Open preview: E-Learning Platform (Klaud)" id="m-elearning-klaud"><img src="images/website-klaud.jpg" alt="Screenshot of E-Learning Platform (Klaud)" loading="lazy"><span class="work-tag">Video</span></button>
+          <p class="feat-meta"><span>Web Applications</span><span class="type-tag">Client project</span></p>
+          <h3>E-Learning Platform (Klaud)</h3>
+          <p class="desc">Indonesian platform for learning Claude, with course listings, learning paths for different audiences, pricing tiers and an enrollment flow.</p>
+          <button class="text-link open-media" type="button" data-target="m-elearning-klaud"><span>Watch demo</span><span class="arrow" aria-hidden="true">→</span></button>
+        </article>
+        <article class="feat">
+          <button class="shot work-media" type="button" data-media="[&quot;lovable-short.mp4&quot;]" data-title="Innovation Analytics Dashboard" aria-label="Open preview: Innovation Analytics Dashboard" id="m-innovation-analytics"><img src="images/lovable-short.jpg" alt="Screenshot of Innovation Analytics Dashboard" loading="lazy"><span class="work-tag">Video</span></button>
+          <p class="feat-meta"><span>AI & Business Solutions</span><span class="type-tag">Client project</span></p>
+          <h3>Innovation Analytics Dashboard</h3>
+          <p class="desc">Multi-page analytics app with Sankey diagrams, use-gap analysis and AI-generated insights, filterable by center, country and funding source.</p>
+          <button class="text-link open-media" type="button" data-target="m-innovation-analytics"><span>Watch demo</span><span class="arrow" aria-hidden="true">→</span></button>
+        </article>
+        <article class="feat">
+          <button class="shot work-media" type="button" data-media="[&quot;ai-marketing-demo.mp4&quot;]" data-title="Marketing Agent" aria-label="Open preview: Marketing Agent" id="m-marketing-agent"><img src="images/ai-marketing-demo.jpg" alt="Screenshot of Marketing Agent" loading="lazy"><span class="work-tag">Video</span></button>
+          <p class="feat-meta"><span>AI & Business Solutions</span><span class="type-tag">Client project</span></p>
+          <h3>Marketing Agent</h3>
+          <p class="desc">AI agent for marketing workflows: content creation, trend analysis, campaign planning and scheduling, working from a product catalogue.</p>
+          <button class="text-link open-media" type="button" data-target="m-marketing-agent"><span>Watch demo</span><span class="arrow" aria-hidden="true">→</span></button>
+        </article>
+        <article class="feat">
+          <button class="shot work-media" type="button" data-media="[&quot;bizanalyst-demo.mp4&quot;, &quot;images/bizanalyst-ai.jpg&quot;]" data-title="BizAnalyst AI" aria-label="Open preview: BizAnalyst AI" id="m-bizanalyst"><img src="images/bizanalyst-ai.jpg" alt="Screenshot of BizAnalyst AI" loading="lazy"><span class="work-tag">Video</span></button>
+          <p class="feat-meta"><span>AI & Business Solutions</span><span class="type-tag">Own product</span></p>
+          <h3>BizAnalyst AI</h3>
+          <p class="desc">Upload an Excel file or connect Google Sheets to get an interactive dashboard, with a chat interface for asking questions about the data.</p>
+          <button class="text-link open-media" type="button" data-target="m-bizanalyst"><span>Watch demo</span><span class="arrow" aria-hidden="true">→</span></button>
+        </article>
+      </div>
+      <div class="cat-links">
+        <span class="k">Explore by category</span>
+        <ul>
+          <li><a href="work.html?cat=ai">AI & Business Solutions <span class="n">(4)</span></a></li>
+          <li><a href="work.html?cat=bi">Data Analytics & BI <span class="n">(8)</span></a></li>
+          <li><a href="work.html?cat=web">Web Applications <span class="n">(3)</span></a></li>
+          <li><a href="work.html">View all projects →</a></li>
+        </ul>
+      </div>
+      <p class="disclaimer">Client data has been redacted or anonymised for confidentiality. Own products are shown with sample data.</p>
+    </div>
+  </section>
+
+  <!-- ================= CAREER ================= -->
+  <section class="section" id="career" aria-labelledby="career-title">
+    <div class="container">
+      <div class="section-head"><h2 id="career-title">Career</h2></div>
+
+      <div class="achievements" role="list">
+        <div class="achievement" role="listitem">
+          <span class="ach-value">~30%</span>
+          <span class="ach-label">Fleet productivity improvement</span>
+          <p>At GudangAda, I improved routing and planning in the Transport Management System (TMS), which led to reductions in fleet cost.</p>
+          <span class="ach-org">GudangAda · Product Manager II</span>
+        </div>
+        <div class="achievement" role="listitem">
+          <span class="ach-value">85%</span>
+          <span class="ach-label">Reduction in average maps cost</span>
+          <p>At Anteraja, I implemented maps improvement initiatives that cut average maps cost and minimised misrouted parcels.</p>
+          <span class="ach-org">Anteraja · Product Owner</span>
+        </div>
+        <div class="achievement" role="listitem">
+          <span class="ach-value">~18%</span>
+          <span class="ach-label">Of new registrations in the first month</span>
+          <p>At Anteraja, I designed and led the development of a referral program that contributed ~18% of newly registered users in its first month.</p>
+          <span class="ach-org">Anteraja · Product Owner</span>
+        </div>
+      </div>
+
+      <div class="career-grid">
+        <div class="career-exp">
+          <h3 class="sub-label">Experience</h3>
+          <ol class="jobs">
+            <li class="job">
+              <div class="job-head">
+                <div><h4>Independent Consultant</h4><p class="job-role">Business / Data Analyst · Self-employed</p></div>
+                <span class="date">Nov 2023 — Present</span>
+              </div>
+              <ul>
+                <li>Work with clients to identify business challenges, analyse data and build custom dashboards and reports for performance tracking.</li>
+                <li>Use AI-assisted tools to build automation projects, websites and data-visualisation applications.</li>
+                <li>Industries: financial services, non-profit, food &amp; beverage, manufacturing, property / real estate.</li>
+              </ul>
             </li>
-            <li>
-              <div><h4>Product Manager II — Supply Chain</h4><div class="org">GudangAda · Jakarta</div></div>
-              <span class="date">Oct 2022 — Nov 2023</span>
-              <p>Led procurement, warehouse and transport management products. Improved fleet productivity by ~30%.</p>
+            <li class="job">
+              <div class="job-head">
+                <div><h4>GudangAda</h4><p class="job-role">Product Manager II — Supply Chain · Jakarta</p></div>
+                <span class="date">Oct 2022 — Nov 2023</span>
+              </div>
+              <ul>
+                <li>Improved fleet productivity by ~30% through enhanced routing and planning in the Transport Management System.</li>
+                <li>Optimised the procurement workflow, from purchase request to timely purchase order issuance.</li>
+                <li>Optimised the Warehouse Management System across inbound, outbound, stock opname and stock transfer.</li>
+              </ul>
             </li>
-            <li>
-              <div><h4>Product Owner</h4><div class="org">Anteraja · Jakarta</div></div>
-              <span class="date">Jan 2021 — Apr 2022</span>
-              <p>Referral program driving ~18% of new registrations in its first month; cut maps cost by 85%.</p>
+            <li class="job">
+              <div class="job-head">
+                <div><h4>Anteraja</h4><p class="job-role">Product Owner · Jakarta</p></div>
+                <span class="date">Jan 2021 — Apr 2022</span>
+              </div>
+              <ul>
+                <li>Designed and led a referral program that contributed ~18% of new registrations in its first month.</li>
+                <li>Reduced average maps cost by 85% and minimised misrouted parcels through maps improvement initiatives.</li>
+                <li>Enhanced loyalty (points, redemption, membership) and promo features, and supported an in-app shipping insurance service.</li>
+              </ul>
             </li>
-            <li>
-              <div><h4>Management Consultant</h4><div class="org">Kearney · Jakarta</div></div>
-              <span class="date">Jan 2019 — Sep 2020</span>
-              <p>Strategy and implementation for healthcare and government clients, including performance dashboards and operational efficiency programs.</p>
+            <li class="job">
+              <div class="job-head">
+                <div><h4>Kearney</h4><p class="job-role">Management Consultant · Jakarta</p></div>
+                <span class="date">Jan 2019 — Sep 2020</span>
+              </div>
+              <ul>
+                <li>Strategy and implementation for one of Indonesia's largest healthcare SOEs: plant productivity baselining, a pilot program and an end-to-end performance dashboard.</li>
+                <li>Retail profitability work for a network of 1,200+ stores, including root cause analysis and internal benchmarking.</li>
+                <li>Procurement cost diagnostics for state-owned companies under the Ministry of SOEs, and consumer research on digital adoption.</li>
+              </ul>
             </li>
           </ol>
         </div>
-
-      </div>
-      <div class="about-edu">
-        <div class="about-block">
-          <h3>Education</h3>
+        <aside class="career-side">
+          <h3 class="sub-label">Education</h3>
           <ol class="timeline edu">
             <li>
-              <div><h4>B.S. Financial Actuarial Mathematics</h4><div class="org">UCLA · GPA 3.78 · Dean's Honors List</div></div>
-              <span class="date">2015 — 2017</span>
+              <div><h4>Bachelor of Science in Financial Actuarial Mathematics</h4><div class="org">University of California, Los Angeles (UCLA)</div></div>
+              <span class="date">Sep 2015 — Jun 2017</span>
+              <p>GPA 3.78/4.00 · Dean's Honors List · Bruin Actuarial Society</p>
             </li>
             <li>
-              <div><h4>A.S. Mathematics</h4><div class="org">Edmonds Community College · GPA 3.98</div></div>
-              <span class="date">2013 — 2015</span>
+              <div><h4>Edmonds Community College</h4><div class="org">Lynnwood, WA, United States</div></div>
+              <span class="date">Sep 2013 — Jun 2015</span>
+              <p>GPA 3.98/4.00 · Outstanding Math Student Award · ISS Merit Scholarship</p>
             </li>
           </ol>
-          <a class="text-link cv-link" href="Julia Utomo_Resume.pdf" download="Julia Utomo_Resume.pdf"><span>Download full CV (PDF)</span><span class="arrow" aria-hidden="true">↓</span></a>
-        </div>
+          <h3 class="sub-label" style="margin-top:32px">Languages</h3>
+          <p class="side-text">English · Bahasa Indonesia</p>
+          <a class="btn btn-secondary cv-btn" href="Julia Utomo_Resume.pdf" download="Julia Utomo_Resume.pdf">Download CV (PDF) <span aria-hidden="true">↓</span></a>
+        </aside>
       </div>
     </div>
   </section>
@@ -592,11 +649,11 @@
             <label for="f-type">Project type</label>
             <select id="f-type" name="projectType">
               <option value="">Select an option</option>
-              <option>Dashboard / BI</option>
-              <option>AI Automation &amp; Tools</option>
-              <option>Data Analysis</option>
-              <option>Custom Internal Tool / Web App</option>
-              <option>Process Improvement</option>
+              <option>Data &amp; Business Intelligence</option>
+              <option>AI &amp; Automation</option>
+              <option>Product &amp; Business Improvement</option>
+              <option>Web Application</option>
+              <option>Role / Hiring</option>
               <option>Other</option>
             </select>
           </div>
@@ -648,7 +705,7 @@
 
   function renderWork(scroll) {
     if (!pager) return;
-    var matches = items.filter(function (el) { return filter === 'all' || el.dataset.tool === filter; });
+    var matches = items.filter(function (el) { return filter === 'all' || el.dataset.cat === filter; });
     var pages = Math.max(1, Math.ceil(matches.length / PER_PAGE));
     page = Math.min(Math.max(1, page), pages);
     items.forEach(function (el) { el.hidden = true; });
@@ -676,8 +733,15 @@
       filters.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
       b.setAttribute('aria-pressed', 'true');
       filter = b.dataset.filter; page = 1; renderWork(false);
+      history.replaceState(null, '', filter === 'all' ? location.pathname : '?cat=' + filter);
     });
   });
+  // Deep link: work.html?cat=ai|bi|web
+  var qcat = new URLSearchParams(location.search).get('cat');
+  if (qcat) {
+    var qb = document.querySelector('.filter[data-filter="' + qcat + '"]');
+    if (qb) { filters.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); qb.setAttribute('aria-pressed', 'true'); filter = qcat; }
+  }
   renderWork(false);
 
   /* ---- Videos: play on hover only (no autoplay) ---- */
@@ -762,7 +826,7 @@
         links.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href').split('#')[1] === en.target.id ? 'true' : 'false'); });
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    ['services', 'projects', 'about', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+    ['about', 'projects', 'career', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
 })();
 </script>
