@@ -290,7 +290,9 @@
 
   /* ---------- About: pillars ---------- */
   .about-grid.about-grid { grid-template-areas: "side main"; }
-  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); padding-top: var(--s3); }
+  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s4); row-gap: 0; padding-top: var(--s3); }
+  /* subgrid keeps titles, descriptions and lists on the same lines across columns */
+  .pillar { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
   .pillar h4 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
   .pillar p { margin-top: var(--s1); font-size: 14px; color: var(--text-2); }
   .pillar ul { margin-top: 12px; }
@@ -347,7 +349,8 @@
   @media (max-width: 1023px) {
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pillars { grid-template-columns: 1fr; gap: var(--s3); }
+    .pillars { grid-template-columns: 1fr; row-gap: 0; }
+    .pillar + .pillar { margin-top: var(--s3); }
     .career-grid { grid-template-columns: 1fr; gap: var(--s6); }
     .contact-grid { grid-template-columns: 1fr; gap: var(--s6); }
   }
@@ -433,40 +436,37 @@
         <img class="about-photo" src="profile.jpeg" alt="Portrait of Julia Utomo" width="168" height="168" loading="lazy">
       </div>
       <div class="about-main">
-        <p class="about-intro">Business analyst with a background in management consulting and product management.</p>
+        <p class="about-intro">Business analyst with a consulting and product background.</p>
         <p class="about-body">I started at Kearney, working on strategy and operational improvement for state-owned enterprises, then led products at Anteraja and GudangAda across logistics and supply chain. Since 2023 I've worked independently with clients in financial services, non-profit, food &amp; beverage, manufacturing and property, building dashboards and reports, automation projects and AI-assisted applications.</p>
 
         <div class="about-block">
           <h3>What I do</h3>
           <div class="pillars">
             <article class="pillar">
-              <h4>Data &amp; Business Intelligence</h4>
-              <p>Turn scattered business data into dashboards and actionable insights.</p>
+              <h4>Data &amp; Analytics</h4>
+              <p>Turn business data into useful insights and better decisions.</p>
               <ul>
+                <li>Data analysis</li>
+                <li>Dashboards &amp; reporting</li>
                 <li>Business intelligence</li>
-                <li>Data analytics</li>
-                <li>Dashboards and reporting</li>
               </ul>
             </article>
             <article class="pillar">
               <h4>AI &amp; Automation</h4>
-              <p>Build AI-powered assistants and internal tools that automate repetitive work.</p>
+              <p>Build practical AI solutions that simplify work and automate processes.</p>
               <ul>
-                <li>AI business solutions</li>
+                <li>AI-powered tools</li>
                 <li>Workflow automation</li>
-                <li>AI agents</li>
-                <li>Custom internal tools</li>
+                <li>AI assistants &amp; agents</li>
               </ul>
             </article>
             <article class="pillar">
-              <h4>Product &amp; Business Improvement</h4>
-              <p>Translate business problems into practical digital solutions.</p>
+              <h4>Product &amp; Business</h4>
+              <p>Improve products, processes, and business operations.</p>
               <ul>
-                <li>Business analysis and requirements</li>
+                <li>Business analysis</li>
                 <li>Product management</li>
-                <li>Business process improvement</li>
-                <li>Product strategy</li>
-                <li>Operational efficiency</li>
+                <li>Process improvement</li>
               </ul>
             </article>
           </div>

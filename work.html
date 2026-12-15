@@ -290,7 +290,9 @@
 
   /* ---------- About: pillars ---------- */
   .about-grid.about-grid { grid-template-areas: "side main"; }
-  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); padding-top: var(--s3); }
+  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s4); row-gap: 0; padding-top: var(--s3); }
+  /* subgrid keeps titles, descriptions and lists on the same lines across columns */
+  .pillar { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
   .pillar h4 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
   .pillar p { margin-top: var(--s1); font-size: 14px; color: var(--text-2); }
   .pillar ul { margin-top: 12px; }
@@ -327,6 +329,7 @@
   .job { padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
   .job-head { display: flex; justify-content: space-between; gap: var(--s3); align-items: baseline; }
   .job h4 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .co-desc { font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--text-2); margin-left: 8px; }
   .job-role { font-size: 15px; color: var(--text-2); margin-top: 2px; }
   .job ul { margin-top: 12px; display: grid; gap: 6px; }
   .job ul li { position: relative; padding-left: 18px; font-size: 15px; color: var(--text-2); }
@@ -346,7 +349,8 @@
   @media (max-width: 1023px) {
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pillars { grid-template-columns: 1fr; gap: var(--s3); }
+    .pillars { grid-template-columns: 1fr; row-gap: 0; }
+    .pillar + .pillar { margin-top: var(--s3); }
     .career-grid { grid-template-columns: 1fr; gap: var(--s6); }
     .contact-grid { grid-template-columns: 1fr; gap: var(--s6); }
   }
