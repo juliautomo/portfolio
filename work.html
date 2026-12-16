@@ -309,6 +309,9 @@
   .feat h3 { margin-top: 10px; font-size: clamp(20px, 2vw, 24px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
   .feat p.desc { margin-top: var(--s1); color: var(--text-2); font-size: 15px; max-width: 52ch; }
   .feat .text-link { margin-top: 12px; }
+  .link-row { display: flex; flex-wrap: wrap; gap: 0 var(--s4); margin-top: 12px; }
+  .link-row .text-link { margin-top: 0; }
+  .work .site-link { margin-top: 6px; font-size: 14px; }
   .cat-links { margin-top: var(--s8); padding-top: var(--s3); border-top: 1px solid var(--line); }
   .cat-links ul { display: flex; flex-wrap: wrap; gap: 4px var(--s4); }
   .cat-links a { font-size: 16px; font-weight: 500; text-decoration: none; padding: 8px 0; display: inline-block; }
@@ -436,6 +439,7 @@
           <h3>Innovation Analytics Dashboard</h3>
           <p class="work-kind">AI App</p>
           <p>Multi-page analytics app with Sankey diagrams, use-gap analysis and AI-generated insights, filterable by center, country and funding source.</p>
+          
         </article>
         <article class="work" data-cat="ai" data-type="own">
           <button class="work-media" type="button" data-media="[&quot;bizanalyst-demo.mp4&quot;, &quot;images/bizanalyst-ai.jpg&quot;]" data-title="BizAnalyst AI" aria-label="Open preview: BizAnalyst AI" id="m-bizanalyst"><img src="images/bizanalyst-ai.jpg" alt="Screenshot of BizAnalyst AI" loading="lazy"><span class="work-tag">Video</span></button>
@@ -443,6 +447,7 @@
           <h3>BizAnalyst AI</h3>
           <p class="work-kind">AI App</p>
           <p>Upload an Excel file or connect Google Sheets to get an interactive dashboard, with a chat interface for asking questions about the data.</p>
+          
         </article>
         <article class="work" data-cat="ai" data-type="own">
           <button class="work-media" type="button" data-media="[&quot;simplifyingleads.mp4&quot;]" data-title="AI Lead Generator" aria-label="Open preview: AI Lead Generator" id="m-lead-generator"><img src="images/simplifyingleads.jpg" alt="Screenshot of AI Lead Generator" loading="lazy"><span class="work-tag">Video</span></button>
@@ -450,6 +455,7 @@
           <h3>AI Lead Generator</h3>
           <p class="work-kind">AI Tool</p>
           <p>Finds target companies, discovers contact emails, drafts personalised outreach and sends it through Gmail.</p>
+          
         </article>
         <article class="work" data-cat="ai" data-type="client">
           <button class="work-media" type="button" data-media="[&quot;ai-marketing-demo.mp4&quot;]" data-title="Marketing Agent" aria-label="Open preview: Marketing Agent" id="m-marketing-agent"><img src="images/ai-marketing-demo.jpg" alt="Screenshot of Marketing Agent" loading="lazy"><span class="work-tag">Video</span></button>
@@ -457,6 +463,7 @@
           <h3>Marketing Agent</h3>
           <p class="work-kind">AI Tool</p>
           <p>AI agent for marketing workflows: content creation, trend analysis, campaign planning and scheduling, working from a product catalogue.</p>
+          
         </article>
         <article class="work" data-cat="bi" data-type="client">
           <button class="work-media" type="button" data-media="[&quot;Excel GSheet Dashboard/Google Sheet Dashboard 1.png&quot;, &quot;Excel GSheet Dashboard/Google Sheet Dashboard 2.png&quot;]" data-title="Financial Dashboard" aria-label="Open preview: Financial Dashboard" id="m-financial-dashboard"><img src="Excel GSheet Dashboard/Google Sheet Dashboard 1.png" alt="Screenshot of Financial Dashboard" loading="lazy"><span class="work-tag">2 images</span></button>
@@ -464,6 +471,7 @@
           <h3>Financial Dashboard</h3>
           <p class="work-kind">Google Sheets · Financial Reporting</p>
           <p>Google Sheets dashboard with a P&L summary, income vs expense trends and ratios such as gross and operating margin.</p>
+          
         </article>
         <article class="work" data-cat="bi" data-type="client">
           <button class="work-media" type="button" data-media="[&quot;Power BI/Warehouse Dashboard - Power BI.png&quot;]" data-title="Warehouse Dashboard" aria-label="Open preview: Warehouse Dashboard" id="m-warehouse-dashboard"><img src="Power BI/Warehouse Dashboard - Power BI.png" alt="Screenshot of Warehouse Dashboard" loading="lazy"></button>
@@ -471,6 +479,7 @@
           <h3>Warehouse Dashboard</h3>
           <p class="work-kind">Power BI · Supply Chain</p>
           <p>Multi-page operational dashboard tracking inbound and outbound flow, inventory turnover and warehouse KPIs.</p>
+          
         </article>
         <article class="work" data-cat="bi" data-type="client">
           <button class="work-media" type="button" data-media="[&quot;sales_pbi.png&quot;]" data-title="Sales &amp; Customer Analysis" aria-label="Open preview: Sales &amp; Customer Analysis" id="m-sales-customer"><img src="sales_pbi.png" alt="Screenshot of Sales &amp; Customer Analysis" loading="lazy"></button>
@@ -478,6 +487,7 @@
           <h3>Sales &amp; Customer Analysis</h3>
           <p class="work-kind">Power BI · Sales &amp; Customers</p>
           <p>Monthly sales, category breakdown, top customers and sales-rep performance, with interactive filters.</p>
+          
         </article>
         <article class="work" data-cat="bi" data-type="client">
           <button class="work-media" type="button" data-media="[&quot;GDS Looker/Google Ads 1 - Looker Studio.png&quot;, &quot;GDS Looker/Google Ads 2 - Looker Studio.png&quot;]" data-title="Marketing Dashboard" aria-label="Open preview: Marketing Dashboard" id="m-marketing-dashboard"><img src="GDS Looker/Google Ads 1 - Looker Studio.png" alt="Screenshot of Marketing Dashboard" loading="lazy"><span class="work-tag">2 images</span></button>
@@ -485,6 +495,7 @@
           <h3>Marketing Dashboard</h3>
           <p class="work-kind">Looker Studio · Digital Marketing</p>
           <p>Site traffic, audience behaviour and Google Ads performance in one view, covering spend, conversions and channel effectiveness.</p>
+          
         </article>
         <article class="work" data-cat="bi" data-type="client">
           <button class="work-media" type="button" data-media="[&quot;leads-tracker-demo.mp4&quot;]" data-title="Leads Tracker" aria-label="Open preview: Leads Tracker" id="m-leads-tracker"><img src="images/leads-tracker-demo.jpg" alt="Screenshot of Leads Tracker" loading="lazy"><span class="work-tag">Video</span></button>
@@ -492,6 +503,7 @@
           <h3>Leads Tracker</h3>
           <p class="work-kind">Looker Studio · CRM &amp; Sales</p>
           <p>Leads dashboard showing total leads, conversion rates and pipeline status, broken down by status and location.</p>
+          
         </article>
         <article class="work" data-cat="bi" data-type="client">
           <button class="work-media" type="button" data-media="[&quot;GDS Looker/Sales Dashboard - Looker Studio.png&quot;]" data-title="Sales Dashboard" aria-label="Open preview: Sales Dashboard" id="m-sales-dashboard"><img src="GDS Looker/Sales Dashboard - Looker Studio.png" alt="Screenshot of Sales Dashboard" loading="lazy"></button>
@@ -499,6 +511,7 @@
           <h3>Sales Dashboard</h3>
           <p class="work-kind">Looker Studio · Retail</p>
           <p>Revenue by channel, region and product category for a retail client, connected to its data sources.</p>
+          
         </article>
         <article class="work" data-cat="bi" data-type="client">
           <button class="work-media" type="button" data-media="[&quot;GDS Looker/Google Analytics 1 - Looker Studio.png&quot;]" data-title="Google Analytics Dashboard" aria-label="Open preview: Google Analytics Dashboard" id="m-ga-dashboard"><img src="GDS Looker/Google Analytics 1 - Looker Studio.png" alt="Screenshot of Google Analytics Dashboard" loading="lazy"></button>
@@ -506,6 +519,7 @@
           <h3>Google Analytics Dashboard</h3>
           <p class="work-kind">Looker Studio · Digital Analytics</p>
           <p>Google Analytics data in Looker Studio, showing traffic, engagement and conversions.</p>
+          
         </article>
         <article class="work" data-cat="bi" data-type="client">
           <button class="work-media" type="button" data-media="[&quot;Excel GSheet Dashboard/Excel Dashboard Sample 3.png&quot;, &quot;Excel GSheet Dashboard/Excel Dashboard Sample 2.png&quot;]" data-title="Performance Marketing Dashboard" aria-label="Open preview: Performance Marketing Dashboard" id="m-performance-marketing"><img src="Excel GSheet Dashboard/Excel Dashboard Sample 3.png" alt="Screenshot of Performance Marketing Dashboard" loading="lazy"><span class="work-tag">2 images</span></button>
@@ -513,13 +527,15 @@
           <h3>Performance Marketing Dashboard</h3>
           <p class="work-kind">Excel · Performance Marketing</p>
           <p>Multi-tab Excel dashboard tracking CTR, ROAS, impressions and conversions across retail placements and brands.</p>
+          
         </article>
         <article class="work" data-cat="web" data-type="client">
-          <button class="work-media" type="button" data-media="[&quot;website-klaud.mp4&quot;]" data-title="E-Learning Platform" aria-label="Open preview: E-Learning Platform" id="m-elearning-klaud"><img src="images/website-klaud.jpg" alt="Screenshot of E-Learning Platform" loading="lazy"><span class="work-tag">Video</span></button>
+          <button class="work-media" type="button" data-media="[&quot;images/belajarclaude-1.jpg&quot;, &quot;images/belajarclaude-2.jpg&quot;]" data-title="E-Learning Platform" aria-label="Open preview: E-Learning Platform" id="m-elearning-klaud"><img src="images/belajarclaude-1.jpg" alt="Screenshot of E-Learning Platform" loading="lazy"><span class="work-tag">2 images</span></button>
           <p class="feat-meta"><span>Web Applications</span></p>
           <h3>E-Learning Platform</h3>
           <p class="work-kind">Web App · Education</p>
-          <p>Indonesian platform for learning Claude, with course listings, learning paths for different audiences, pricing tiers and an enrollment flow.</p>
+          <p>Indonesian platform for learning Claude, with a step-by-step learning path from the basics to work, content creation and building websites.</p>
+          <a class="text-link site-link" href="https://belajarclaude.id" target="_blank" rel="noopener"><span>Visit belajarclaude.id</span><span class="arrow" aria-hidden="true">↗</span></a>
         </article>
         <article class="work" data-cat="web" data-type="client">
           <button class="work-media" type="button" data-media="[&quot;website-skillpath.mp4&quot;]" data-title="E-Learning Platform (SkillPath)" aria-label="Open preview: E-Learning Platform (SkillPath)" id="m-elearning-skillpath"><img src="images/website-skillpath.jpg" alt="Screenshot of E-Learning Platform (SkillPath)" loading="lazy"><span class="work-tag">Video</span></button>
@@ -527,6 +543,7 @@
           <h3>E-Learning Platform (SkillPath)</h3>
           <p class="work-kind">Web App · Education</p>
           <p>Skills-based e-learning platform with a course catalogue, learning tracks, progress tracking and assessments.</p>
+          
         </article>
         <article class="work" data-cat="web" data-type="own">
           <button class="work-media" type="button" data-media="[&quot;website-simplifyingdata.mp4&quot;]" data-title="Digital Platform (SimplifyingData)" aria-label="Open preview: Digital Platform (SimplifyingData)" id="m-digital-platform"><img src="images/website-simplifyingdata.jpg" alt="Screenshot of Digital Platform (SimplifyingData)" loading="lazy"><span class="work-tag">Video</span></button>
@@ -534,6 +551,7 @@
           <h3>Digital Platform (SimplifyingData)</h3>
           <p class="work-kind">Web App · Data</p>
           <p>Website for a data-tools platform with a product catalogue, pricing, checkout flow and user dashboard.</p>
+          
         </article>
       </div>
       <nav class="pager" id="pager" aria-label="Work pages"></nav>

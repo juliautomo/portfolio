@@ -309,6 +309,9 @@
   .feat h3 { margin-top: 10px; font-size: clamp(20px, 2vw, 24px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
   .feat p.desc { margin-top: var(--s1); color: var(--text-2); font-size: 15px; max-width: 52ch; }
   .feat .text-link { margin-top: 12px; }
+  .link-row { display: flex; flex-wrap: wrap; gap: 0 var(--s4); margin-top: 12px; }
+  .link-row .text-link { margin-top: 0; }
+  .work .site-link { margin-top: 6px; font-size: 14px; }
   .cat-links { margin-top: var(--s8); padding-top: var(--s3); border-top: 1px solid var(--line); }
   .cat-links ul { display: flex; flex-wrap: wrap; gap: 4px var(--s4); }
   .cat-links a { font-size: 16px; font-weight: 500; text-decoration: none; padding: 8px 0; display: inline-block; }
@@ -488,11 +491,11 @@
       </div>
       <div class="featured">
         <article class="feat">
-          <button class="shot work-media" type="button" data-media="[&quot;website-klaud.mp4&quot;]" data-title="E-Learning Platform" aria-label="Open preview: E-Learning Platform" id="m-elearning-klaud"><img src="images/website-klaud.jpg" alt="Screenshot of E-Learning Platform" loading="lazy"><span class="work-tag">Video</span></button>
+          <button class="shot work-media" type="button" data-media="[&quot;images/belajarclaude-1.jpg&quot;, &quot;images/belajarclaude-2.jpg&quot;]" data-title="E-Learning Platform" aria-label="Open preview: E-Learning Platform" id="m-elearning-klaud"><img src="images/belajarclaude-1.jpg" alt="Screenshot of E-Learning Platform" loading="lazy"><span class="work-tag">2 images</span></button>
           <p class="feat-meta"><span>Web Applications</span></p>
           <h3>E-Learning Platform</h3>
-          <p class="desc">Indonesian platform for learning Claude, with course listings, learning paths for different audiences, pricing tiers and an enrollment flow.</p>
-          <button class="text-link open-media" type="button" data-target="m-elearning-klaud"><span>Watch demo</span><span class="arrow" aria-hidden="true">→</span></button>
+          <p class="desc">Indonesian platform for learning Claude, with a step-by-step learning path from the basics to work, content creation and building websites.</p>
+          <span class="link-row"><button class="text-link open-media" type="button" data-target="m-elearning-klaud"><span>View screenshots</span><span class="arrow" aria-hidden="true">→</span></button><a class="text-link" href="https://belajarclaude.id" target="_blank" rel="noopener"><span>Visit belajarclaude.id</span><span class="arrow" aria-hidden="true">↗</span></a></span>
         </article>
         <article class="feat">
           <button class="shot work-media" type="button" data-media="[&quot;lovable-short.mp4&quot;]" data-title="Innovation Analytics Dashboard" aria-label="Open preview: Innovation Analytics Dashboard" id="m-innovation-analytics"><img src="images/lovable-short.jpg" alt="Screenshot of Innovation Analytics Dashboard" loading="lazy"><span class="work-tag">Video</span></button>
