@@ -320,6 +320,11 @@ td input[type=number]{width:72px;text-align:right}
 .revbars .fill{display:block;height:100%;background:#1570EF;border-radius:4px;min-width:2px}
 .revbars .val{text-align:right;font-variant-numeric:tabular-nums}
 
+.live-pill{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.live-pill.on{background:var(--ok-bg);color:var(--ok-t)}
+.live-pill.off{background:#374151;color:#D1D5DB}
+.flow-top .live-pill.off{background:var(--soft);color:var(--muted)}
+
 /* Explore */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-bottom:var(--s4)}
 .card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);display:flex;flex-direction:column;gap:8px}
@@ -448,60 +453,49 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
       <div class="slot" id="slot-3"></div>
       <div class="how" id="how-built">
         <h2 class="screen-title" style="margin:var(--s5) 0 6px">How it's built</h2>
-        <p class="muted" style="max-width:760px;margin-bottom:var(--s3)">This page simulates a production design. Below: how each part of the demo maps to production, what runs where and the tools involved.</p>
-        <h3 style="margin-bottom:var(--s2)">How the demo maps to production</h3>
-        <div class="table-wrap"><table class="stack">
-      <thead><tr><th>Demo step</th><th>Who</th><th>What happens in production</th></tr></thead>
-      <tbody>
-        <tr><td>1 · Place an order</td><td>Customer</td><td>The store or marketplace sends the new order (or a cancellation) to an n8n webhook.</td></tr>
-        <tr><td>2 · Operations team</td><td>Ops team</td><td>Reads the message in the ops inbox, ships orders, creates purchase orders and marks them as received. Each action triggers another run.</td></tr>
-        <tr><td>3 · Automation (optional tab)</td><td>n8n</td><td>Each event triggers the workflow: read the Google Sheets, validate rows, check stock and orders, rank alerts, then notify and log.</td></tr>
-      </tbody>
-    </table></div>
-        <div style="margin-top:var(--s5)">
-        
-    <div class="arch-cols">
-      <div>
-        <h3>In this demo</h3>
-        <div class="arch">
-          <div class="box"><b>Your browser</b><span>This page: HTML, CSS and plain JavaScript in one file</span></div>
-          <div class="arrow">↓ same rules as the n8n code steps</div>
-          <div class="box"><b>Rules engine (JavaScript)</b><span>Validate → check stock → check orders → prioritise</span></div>
-          <div class="arrow">↓</div>
-          <div class="box"><b>Sample data in memory</b><span>Loaded from the <a href="https://docs.google.com/spreadsheets/d/1oYTbA4tEs9ArdcFfk35_k9ebS9qH_FMXdp6v3bDZdNo/edit?usp=sharing" target="_blank" rel="noopener">Google Sheet</a> when the page opens and on Start over (built-in copy if the sheet is unreachable). Your changes stay in the browser.</span></div>
-          <div class="arrow">↓</div>
-          <div class="box"><b>Simulated outputs</b><span>Alerts and a message in the dummy ops inbox on the page. Nothing is sent.</span></div>
+        <p class="muted" style="max-width:760px;margin-bottom:var(--s3)">What runs where, and which tools are involved.</p>
+        <div class="arch-cols">
+          <div>
+            <h3>How it runs</h3>
+            <div class="arch">
+              <div class="box"><b>Demo page (your browser)</b><span>Shop, operations dashboard and the rules that check stock and orders. Plain HTML, CSS and JavaScript.</span></div>
+              <div class="arrow">↑ reads products and stock when the page opens</div>
+              <div class="box"><b>Google Sheets</b><span>Inventory and Orders tabs hold the starting data · <a href="https://docs.google.com/spreadsheets/d/1oYTbA4tEs9ArdcFfk35_k9ebS9qH_FMXdp6v3bDZdNo/edit?usp=sharing" target="_blank" rel="noopener">open ↗</a></span></div>
+              <div class="arrow">↓ every order, shipment or purchase order</div>
+              <div class="box"><b>Vercel function</b><span>Keeps the Make address secret, limits each visitor to 20 events a minute and removes customer names.</span></div>
+              <div class="arrow">↓ webhook</div>
+              <div class="box hl"><b>Make scenario</b><span>Custom webhook → Google Sheets: add a row to the Activity log → reply to the page</span></div>
+              <div class="arrow">↓ writes</div>
+              <div class="box"><b>Google Sheets · Activity log tab</b><span>One row per event, visible in the <a href="https://docs.google.com/spreadsheets/d/1oYTbA4tEs9ArdcFfk35_k9ebS9qH_FMXdp6v3bDZdNo/edit?usp=sharing" target="_blank" rel="noopener">sheet ↗</a></span></div>
+            </div>
+          </div>
+          <div>
+            <h3>In a real shop</h3>
+            <div class="arch">
+              <div class="box-row"><div class="box"><b>Store &amp; marketplace</b><span>Order placed or cancelled → webhook</span></div><div class="box"><b>Operations team</b><span>Shipped, PO created or received → webhook</span></div></div>
+              <div class="arrow">↓</div>
+              <div class="box hl"><b>Make scenario</b><span>Same trigger, plus the stock and order checks and the email to the team</span></div>
+              <div class="arrow">↕</div>
+              <div class="box"><b>Google Sheets or the shop's database</b><span>Inventory, orders, purchase orders, activity log</span></div>
+              <div class="arrow">↓</div>
+              <div class="box"><b>Email or Slack</b><span>The messages you see in the ops inbox</span></div>
+            </div>
+          </div>
         </div>
+        <div class="table-wrap" style="margin-top:var(--s5)"><table class="stack">
+          <thead><tr><th>Layer</th><th>Tool</th><th>What it does</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Front end</td><td>HTML, CSS, JavaScript</td><td>Shop, operations dashboard, automation view. One self-contained file, no framework.</td><td><span class="chip ok">Live</span></td></tr>
+            <tr><td>Business rules</td><td>JavaScript</td><td>Stock cover, reorder point, short and late orders, reorder quantities.</td><td><span class="chip ok">Live</span></td></tr>
+            <tr><td>Data</td><td>Google Sheets</td><td>Products, stock and orders the demo starts from, plus the Activity log. <a href="https://docs.google.com/spreadsheets/d/1oYTbA4tEs9ArdcFfk35_k9ebS9qH_FMXdp6v3bDZdNo/edit?usp=sharing" target="_blank" rel="noopener">View the sheet ↗</a></td><td><span class="chip ok">Live</span></td></tr>
+            <tr><td>API</td><td>Vercel serverless function</td><td>Passes events to Make safely and limits usage.</td><td><span class="chip ok" id="st-api">Live</span></td></tr>
+            <tr><td>Automation</td><td>Make</td><td>Receives every event and writes it to the Activity log.</td><td><span class="chip neutral" id="st-make">Connecting</span></td></tr>
+            <tr><td>Notifications</td><td>Ops inbox</td><td>One email per event. Email or Slack in a real shop.</td><td><span class="chip ok">In this demo</span></td></tr>
+            <tr><td>Hosting</td><td>Vercel</td><td>Serves the page and the function with the rest of the portfolio.</td><td><span class="chip ok">Live</span></td></tr>
+            <tr><td>AI</td><td>None</td><td>Not needed: every decision follows a fixed rule.</td><td><span class="chip neutral">Not used</span></td></tr>
+          </tbody>
+        </table></div>
       </div>
-      <div>
-        <h3>Production design</h3>
-        <div class="arch">
-          <div class="box-row"><div class="box"><b>Store &amp; marketplace</b><span>Order placed or cancelled → webhook</span></div><div class="box"><b>Operations team</b><span>Order shipped, PO created or received → webhook</span></div></div>
-          <div class="arrow">↓ triggers</div>
-          <div class="box hl"><b>n8n workflow</b><span>Trigger · Read sheets · Validate · Check stock · Check orders · Prioritise · Notify &amp; log</span></div>
-          <div class="arrow">↕ read and write</div>
-          <div class="box"><b>Google Sheets</b><span>Tabs: Inventory · Orders · Purchase orders · Sales history · Run log · <a href="https://docs.google.com/spreadsheets/d/1oYTbA4tEs9ArdcFfk35_k9ebS9qH_FMXdp6v3bDZdNo/edit?usp=sharing" target="_blank" rel="noopener">open ↗</a></span></div>
-          <div class="arrow">↓ sends</div>
-          <div class="box"><b>Ops inbox</b><span>One message per run. Email or Slack in production.</span></div>
-          <p class="xs muted" style="margin-top:10px">Optional live mode: this page → Vercel serverless function (hides the webhook URL, limits usage) → n8n.</p>
-        </div>
-      </div>
-    </div>
-    <div class="table-wrap" style="margin-top:var(--s5)"><table class="stack">
-      <thead><tr><th>Layer</th><th>Tool</th><th>What it does</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td>Front end</td><td>HTML, CSS, JavaScript</td><td>Shop, workflow view, operations dashboard, chart. One self-contained file, no framework.</td><td><span class="chip ok">In this demo</span></td></tr>
-        <tr><td>Hosting</td><td>Vercel</td><td>Serves the page with the rest of the portfolio.</td><td><span class="chip ok">In this demo</span></td></tr>
-        <tr><td>Business rules</td><td>JavaScript</td><td>Stock cover, reorder point, late and short orders, reorder quantities. Same logic the n8n code steps would run.</td><td><span class="chip ok">In this demo</span></td></tr>
-        <tr><td>Automation</td><td>n8n</td><td>Runs the 7 steps on every order and purchase-order webhook.</td><td><span class="chip neutral">Designed, not yet built</span></td></tr>
-        <tr><td>Data</td><td>Google Sheets</td><td>Inventory, orders, POs, sales history and run log tabs, with formulas for committed and free stock, days of stock and stock value. The demo loads Inventory, Orders and Sales history from it on every page load. <a href="https://docs.google.com/spreadsheets/d/1oYTbA4tEs9ArdcFfk35_k9ebS9qH_FMXdp6v3bDZdNo/edit?usp=sharing" target="_blank" rel="noopener">View the sheet ↗</a></td><td><span class="chip ok">Live: the demo reads it on load</span><br><span class="chip neutral" style="margin-top:4px">Not yet written back</span></td></tr>
-        <tr><td>Notifications</td><td>Ops inbox (email or Slack in production)</td><td>One message per run with new alerts, resolved alerts and a summary.</td><td><span class="chip ok">Dummy inbox in this demo</span></td></tr>
-        <tr><td>Live mode</td><td>Vercel serverless function</td><td>Keeps the webhook secret and limits usage.</td><td><span class="chip neutral">Planned</span></td></tr>
-        <tr><td>AI</td><td>None</td><td>Not needed: every decision follows a fixed rule.</td><td><span class="chip neutral">Not used</span></td></tr>
-      </tbody>
-    </table></div>
-      </div>
-
       <div class="nav-row"><button class="link" type="button" data-go="1">← Back to the shop</button><button class="btn btn-lg" type="button" data-go="2" id="to-ops">Go to the operations dashboard →</button></div>
     </div>
 
@@ -512,7 +506,7 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
        <div class="app-bar">
         <div class="app-brand"><span class="app-logo">HG</span><b>Homely Goods</b><span class="muted">· Operations</span></div>
         <nav class="app-nav" aria-label="Dashboard sections"><a href="#ops-app">Overview</a><a href="#sec-inbox">Inbox &amp; alerts</a><a href="#sec-orders">Orders</a><a href="#sec-stock">Stock &amp; purchasing</a></nav>
-        <div class="app-user"><span class="xs muted" id="app-date"></span><a href="#sec-inbox" class="bell" aria-label="Unread messages">🔔<span class="bell-n" id="bell-n" hidden></span></a><span class="avatar">OT</span><span class="xs">Operations team</span></div>
+        <div class="app-user"><span class="live-pill" id="live-pill" hidden></span><span class="xs muted" id="app-date"></span><a href="#sec-inbox" class="bell" aria-label="Unread messages">🔔<span class="bell-n" id="bell-n" hidden></span></a><span class="avatar">OT</span><span class="xs">Operations team</span></div>
        </div>
        <div class="app-body" id="ops-content">
         <div class="kpis" id="kpis"></div>
@@ -571,7 +565,7 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
     <!-- Shared automation block (moved into each screen's slot) -->
     <div class="flowblock" id="flowblock">
       <div class="flow-top">
-        <div><div class="label" style="margin-bottom:4px">The automation · 7 steps</div><div class="status" id="flow-status"></div></div>
+        <div><div class="label" style="margin-bottom:4px">The automation · 7 steps <span class="live-pill" id="live-pill2" hidden></span></div><div class="status" id="flow-status"></div></div>
         <button class="btn btn-ghost btn-sm" type="button" id="replay">▶ Replay last run</button>
       </div>
       <ol class="flow" id="flow"></ol>
@@ -643,7 +637,7 @@ var NODES = [
   {nm:'Check stock',tool:'Code',ds:'Free stock (after open orders) against sales, lead time and reorder point.'},
   {nm:'Check orders',tool:'Code',ds:'Finds late orders, orders due today and orders that can\u2019t be filled.'},
   {nm:'Prioritise',tool:'Code',ds:'Ranks alerts, compares with the last run and builds the reorder plan.'},
-  {nm:'Notify & log',tool:'Ops inbox · Sheets',ds:'Sends a message to the operations inbox and appends a row to the run log.'}
+  {nm:'Notify & log',tool:'Ops inbox · Make',ds:'Emails the operations team and sends the event to Make, which adds a row to the Activity log in Google Sheets.'}
 ];
 
 var inbox=[], selMsg=null;
@@ -783,7 +777,7 @@ function renderInspector(){
     h+='<h4>Reorder plan</h4>'+(r.reorders.length?'<p>'+r.reorders.map(function(x){return esc(x.r.name)+' × '+x.qty;}).join(', ')+'</p>':'<p class="muted">Nothing to reorder.</p>');
   } else {
     var bm=buildMessage(r); h+='<h4>Email sent to the ops inbox</h4><div class="msg"><b>'+esc(bm.subject)+'</b><div class="mbody">'+bm.body+'</div></div>';
-    h+='<h4>Row appended to the “Run log” sheet</h4><pre class="json">'+jsonHtml({run:runNo,date:iso(state.day),trigger:trigger.type,alerts:r.alerts.length,critical:r.counts.critical,reorders:r.reorders.length})+'</pre>';
+    h+='<h4>Sent to Make · '+(liveState==='make'?'logged in the Activity log':liveState==='simulated'?'not reachable, so not logged':'sending…')+'</h4><pre class="json">'+jsonHtml({run:runNo,date:iso(state.day),trigger:trigger.type,alerts:r.alerts.length,critical:r.counts.critical,reorders:r.reorders.length})+'</pre>';
   }
   $('inspector').innerHTML=h+'</div>';
 }
@@ -813,7 +807,7 @@ async function runWorkflow(trig){
   if (r.alerts.some(function(a){return /^(short|cant)-/.test(a.key);})) F.short=true;
   $('flow-status').textContent='Run #'+runNo+' finished · '+trig.label+' · '+fmtDate(state.day);
   markSel(); renderInspector();   // keep the step the visitor last opened
-  renderImpact(r); addMessage(r); renderAll();
+  renderImpact(r); addMessage(r); renderAll(); logToMake(r);
   lock(false); markSteps();
   if (quiet && !trig.noToast) showToast(inbox[0]);
 }
@@ -1000,6 +994,25 @@ function runPending(arriving){
   return runWorkflow(t);
 }
 function orderPayload(e){ var p=find(e.o.sku); return e.kind==='created' ? {event:'order.created',order_id:e.o.id,customer_name:e.o.cust,sku:e.o.sku,product:p.name,qty:e.o.qty,channel:e.o.ch,total_usd:e.o.qty*p.price,ship_by:iso(e.o.due)} : {event:'order.cancelled',order_id:e.o.id,sku:e.o.sku,qty:e.o.qty}; }
+
+/* ---------- Send each event to Make (through the Vercel function) ---------- */
+var SESSION=Math.random().toString(36).slice(2,10), liveState='unknown';
+function logToMake(r){
+  var evs=eventsOf(trigger), ev=evs[0]||{}, p=find(ev.sku)||{};
+  var body={session:SESSION, event: evs.length>1?'batch':ev.event, reference: evs.length>1?evs.map(function(e){return e.order_id||e.po_id;}).join(' '):(ev.order_id||ev.po_id||''),
+    product: evs.length>1?'':(p.name||''), qty: evs.length>1?evs.length:(ev.qty||0), value_usd: ev.total_usd||((ev.qty||0)*(p.price||0)),
+    new_alerts:r.alerts.filter(function(a){return a.isNew;}).length, critical:r.counts.critical, high:r.counts.high};   // no customer names
+  if (!window.fetch || location.protocol==='file:'){ setLive('simulated'); return; }
+  var ctl=window.AbortController?new AbortController():null; if (ctl) setTimeout(function(){ctl.abort();},8000);
+  fetch('/api/ops-event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined})
+    .then(function(res){ return res.json().catch(function(){return {};}).then(function(j){ setLive(res.ok&&j.ok?'make':'simulated'); }); })
+    .catch(function(){ setLive('simulated'); });
+}
+function setLive(k){
+  liveState=k;
+  ['live-pill','live-pill2'].forEach(function(id){ var el=$(id); if (!el) return; el.hidden=false; el.className='live-pill '+(k==='make'?'on':'off'); el.textContent = k==='make' ? '● Live · logged by Make' : '○ Simulated · not logged'; el.title = k==='make' ? 'This event was sent to Make and written to the Activity log in Google Sheets.' : 'Make could not be reached, so this run happened only in your browser.'; });
+  var sm=$('st-make'); if (sm){ sm.className='chip '+(k==='make'?'ok':'neutral'); sm.textContent = k==='make'?'Live':'Not reachable right now'; }
+}
 
 /* ---------- Replay the last run in the automation tab ---------- */
 $('replay').addEventListener('click', async function(){
