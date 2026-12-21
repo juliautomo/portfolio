@@ -375,6 +375,8 @@ table.stack td:first-child,table.stack td:nth-child(2){white-space:nowrap;font-w
 .inbox-read .mh{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
 .inbox-read .mh h4{font-size:17px;font-weight:600;margin:6px 0 4px}
 .inbox-read ul{margin:6px 0 0 18px} .inbox-read li{margin:3px 0}
+.inbox-list .snip{grid-column:2/4;font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.mbody p{margin:0 0 10px}.mbody ol{margin:0 0 10px 18px}.mbody li{margin:6px 0}
 .inbox-read h5{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 6px}
 @media (max-width:767px){.inbox{grid-template-columns:1fr}.inbox-list{border-right:0;border-bottom:1px solid var(--line);max-height:240px}}
 footer{border-top:1px solid var(--line);padding:var(--s4) 0;font-size:14px;color:var(--muted)}
@@ -446,7 +448,7 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
       <div class="slot" id="slot-3"></div>
       <div class="how" id="how-built">
         <h2 class="screen-title" style="margin:var(--s5) 0 6px">How it's built</h2>
-        <p class="muted" style="max-width:760px;margin-bottom:var(--s3)">This page simulates a production design. Below: how each part of the demo maps to production, what runs where, the tools involved and the rules behind every alert.</p>
+        <p class="muted" style="max-width:760px;margin-bottom:var(--s3)">This page simulates a production design. Below: how each part of the demo maps to production, what runs where and the tools involved.</p>
         <h3 style="margin-bottom:var(--s2)">How the demo maps to production</h3>
         <div class="table-wrap"><table class="stack">
       <thead><tr><th>Demo step</th><th>Who</th><th>What happens in production</th></tr></thead>
@@ -498,24 +500,6 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
         <tr><td>AI</td><td>None</td><td>Not needed: every decision follows a fixed rule.</td><td><span class="chip neutral">Not used</span></td></tr>
       </tbody>
     </table></div>
-    <h3 style="margin:var(--s5) 0 var(--s2)">Business rules</h3>
-    <div class="rules">
-      <dl>
-        <dt>Days of stock</dt><dd>(On hand − units committed to open orders) ÷ units sold per day.</dd>
-        <dt><span class="chip critical">Critical</span> Short stock</dt><dd>Open orders need more units than are on hand.</dd>
-        <dt><span class="chip high">High</span> Runs out before restock</dt><dd>Free stock lasts fewer days than the supplier lead time, and nothing is on order.</dd>
-        <dt><span class="chip medium">Medium</span> Below reorder point</dt><dd>Free stock is at or under the reorder point, but lasts past the lead time.</dd>
-        <dt><span class="chip low">Low</span> Overstock, no sales, PO on the way</dt><dd>Over 90 days of stock, no sales in 14 days, or a purchase order already covers it.</dd>
-      </dl>
-      <dl>
-        <dt><span class="chip high">High</span> Late order</dt><dd>Ship-by date has passed and it hasn't shipped. Critical after 2 days.</dd>
-        <dt><span class="chip high">High</span> Can't be filled</dt><dd>An open order for a product that is short on stock.</dd>
-        <dt><span class="chip medium">Medium</span> Ships today, not started</dt><dd>Due today and still pending.</dd>
-        <dt><span class="chip low">Low</span> On hold</dt><dd>Waiting on a payment or address check.</dd>
-        <dt>Invalid row</dt><dd>Missing, negative or non-numeric values. Skipped and reported, never guessed.</dd>
-      </dl>
-    </div>
-  </div>
       </div>
 
       <div class="nav-row"><button class="link" type="button" data-go="1">← Back to the shop</button><button class="btn btn-lg" type="button" data-go="2" id="to-ops">Go to the operations dashboard →</button></div>
@@ -534,7 +518,7 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
         <div class="kpis" id="kpis"></div>
         <div class="dash-row" id="sec-inbox">
           <section class="panel p-wide">
-            <header class="ph"><h3>Inbox</h3><span class="pc" id="inbox-count"></span><span class="src">From: the automation</span></header>
+            <header class="ph"><h3>Inbox</h3><span class="pc" id="inbox-count"></span><span class="src">ops@homelygoods.example</span></header>
             <div class="inbox"><ul class="inbox-list" id="inbox-list" aria-label="Messages"></ul><div class="inbox-read" id="inbox-read" aria-live="polite"></div></div>
           </section>
           <section class="panel">
@@ -798,7 +782,7 @@ function renderInspector(){
       h+=r.resolved.map(function(a){return '<div style="margin:6px 0"><span class="chip ok">Resolved</span> '+esc(a.t)+'</div>';}).join(''); }
     h+='<h4>Reorder plan</h4>'+(r.reorders.length?'<p>'+r.reorders.map(function(x){return esc(x.r.name)+' × '+x.qty;}).join(', ')+'</p>':'<p class="muted">Nothing to reorder.</p>');
   } else {
-    h+='<h4>Message sent to the ops inbox</h4><div class="msg"><b>'+esc(subjectFor(r))+'</b>'+summaryHtml(r)+'</div>';
+    var bm=buildMessage(r); h+='<h4>Email sent to the ops inbox</h4><div class="msg"><b>'+esc(bm.subject)+'</b><div class="mbody">'+bm.body+'</div></div>';
     h+='<h4>Row appended to the “Run log” sheet</h4><pre class="json">'+jsonHtml({run:runNo,date:iso(state.day),trigger:trigger.type,alerts:r.alerts.length,critical:r.counts.critical,reorders:r.reorders.length})+'</pre>';
   }
   $('inspector').innerHTML=h+'</div>';
@@ -944,7 +928,7 @@ function committedOf(sku){ var c=0; state.ord.forEach(function(o){ if (o.sku===s
 function availability(r){ var a=(isNum(r.onHand)?r.onHand:0)-committedOf(r.sku);
   if (a<=0) return {a:a,cls:'critical',txt:'Out of stock'};
   if (isNum(r.rop) && a<=r.rop) return {a:a,cls:'medium',txt:'Only '+a+' left'};
-  return {a:a,cls:'ok',txt:'In stock'}; }
+  return {a:a,cls:'ok',txt:'In stock · '+a+' left'}; }
 function renderShop(){
   $('products').innerHTML=state.inv.map(function(r){ var av=availability(r);
     return '<button type="button" class="prod" data-sku="'+r.sku+'" aria-pressed="'+(r.sku===selSku)+'">'+art(r.sku)+'<span class="info"><span class="nm">'+esc(r.name)+'</span><span class="pr">'+rp(r.price)+'</span><span><span class="chip '+av.cls+'">'+esc(av.txt)+'</span></span></span></button>'; }).join('');
@@ -1035,7 +1019,7 @@ function renderStock(r){
 var toastT=null;
 function showToast(m){
   if (!m) return;
-  $('toast').innerHTML='<b>📬 New message in your inbox</b>'+esc(m.subject)+'<br><button type="button" id="toast-open">Open message</button>';
+  $('toast').innerHTML='<b>📬 New email from Ops Assistant</b>'+esc(m.subject)+'<br><button type="button" id="toast-open">Open message</button>';
   $('toast').classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){ $('toast').classList.remove('show'); },6000);
 }
 $('toast').addEventListener('click', function(e){ if (e.target.id!=='toast-open') return;
@@ -1043,18 +1027,48 @@ $('toast').addEventListener('click', function(e){ if (e.target.id!=='toast-open'
   $('sec-inbox').scrollIntoView({behavior:'smooth',block:'center'}); });
 
 /* ---------- Ops inbox ---------- */
-function subjectFor(r){
-  var nw=r.alerts.filter(function(a){return a.isNew;}), rs=r.resolved.length, what=trigger.label.replace(/ \(.*\)$/,'');
-  if (!r.alerts.length && !r.resolved.length) return 'All clear · '+what;
-  if (!r.hasBase) return r.alerts.length+' open alerts ('+r.counts.critical+' critical) · '+what;
-  var head = nw.length ? nw.length+' new alert'+(nw.length>1?'s':'') : (rs ? rs+' alert'+(rs>1?'s':'')+' resolved' : 'No new alerts');
-  if (nw.length && rs) head += ', '+rs+' resolved';
-  return head+' · '+what;
+/* Messages are written like an email from a colleague, not a system log */
+function first(n){ return String(n||'').split(' ')[0]; }
+function eventsOf(trig){ var p=trig.payload||{}; return p.events ? p.events : [p]; }
+function describe(ev){
+  var o=ev.order_id?orderById(ev.order_id):null, p=find(ev.sku)||{}, name=p.name||ev.sku;
+  if (ev.event==='order.created') return {kind:'new', cust:ev.customer_name, line:esc(ev.customer_name)+' just placed order <b>'+ev.order_id+'</b>: '+ev.qty+' × '+esc(name)+' ('+rp(ev.total_usd)+') via '+esc(ev.channel)+', to ship by '+fmtDate(o?o.due:1)+'.', subj:'New order from '+ev.customer_name+': '+ev.qty+' × '+name};
+  if (ev.event==='order.cancelled') return {kind:'cancel', line:esc(o&&o.cust||'A customer')+' cancelled order <b>'+ev.order_id+'</b> ('+ev.qty+' × '+esc(name)+'). The stock reserved for it is free again.', subj:'Order '+ev.order_id+' was cancelled'};
+  if (ev.event==='order.shipped') return {kind:'ship', line:'Order <b>'+ev.order_id+'</b> for '+esc(o&&o.cust||'the customer')+' has been handed to the courier ('+ev.qty+' × '+esc(name)+'). Stock is updated.', subj:ev.order_id+' is on its way to '+(o&&o.cust||'the customer')};
+  if (ev.event==='purchase_order.created') return {kind:'po', line:'Purchase order <b>'+ev.po_id+'</b> is placed: '+ev.qty+' × '+esc(name)+', expected '+fmtDate(state.po.filter(function(x){return x.id===ev.po_id;}).map(function(x){return x.arrive;})[0]||0)+'.', subj:ev.po_id+' placed: '+ev.qty+' × '+name};
+  if (ev.event==='purchase_order.received') return {kind:'recv', name:name, line:'Delivery for <b>'+ev.po_id+'</b> has arrived: '+ev.qty+' × '+esc(name)+' added to stock.', subj:'Delivery received: '+name+' is back in stock'};
+  return {kind:'other', line:'Something changed in the shop.', subj:'Update from the shop'};
 }
+function shortAlert(a){ return a.t.replace(/: open orders exceed stock$/,' is short').replace(/: runs out before restock$/,' will run out before restock').replace(/: below reorder point$/,' is running low'); }
+function goodNews(a){
+  var subj=a.t.split(':')[0].replace(/ (is|can).*$/,''), k=a.key.split('-')[0];
+  return ({short:subj+' has enough stock again', cover:subj+' will last until the next delivery', rop:subj+' is above its reorder point again', po:subj+' delivery has arrived',
+    cant:subj+' can now be filled', late:subj+' is no longer late', today:subj+' is being handled', hold:subj+' is off hold', over:subj+' is back to normal', dead:subj+' is selling again'})[k] || a.t;
+}
+function buildMessage(r){
+  var evs=eventsOf(trigger).map(describe), nw=r.alerts.filter(function(a){return a.isNew;}), urgentNew=nw.filter(function(a){return a.sev==='critical'||a.sev==='high';});
+  var openUrgent=r.alerts.filter(function(a){return a.sev==='critical'||a.sev==='high';}).length;
+  var subject;
+  if (urgentNew.length) subject='Action needed: '+shortAlert(urgentNew[0])+(urgentNew.length>1?' (+'+(urgentNew.length-1)+' more)':'');
+  else if (evs.length>1){ var news=evs.filter(function(e){return e.kind==='new';}); subject = news.length===evs.length ? news.length+' new orders from '+news.map(function(e){return e.cust;}).filter(function(v,i,a){return a.indexOf(v)===i;}).join(', ') : evs.length+' updates from the shop'; }
+  else subject=evs[0].subj;
+  var h='<p>Hi team,</p>'+evs.map(function(e){return '<p>'+e.line+'</p>';}).join('');
+  if (nw.length){
+    h+='<p>'+(nw.length===1?'One thing needs':'A few things need')+' your attention:</p><ol>'+nw.map(function(a){return '<li><span class="chip '+a.sev+'">'+a.sev+'</span> <b>'+esc(shortAlert(a))+'</b>. '+esc(a.why)+'<br><span class="muted">Suggested: '+esc(a.act)+'</span></li>';}).join('')+'</ol>';
+  }
+  if (r.resolved.length) h+='<p>Good news: '+r.resolved.map(function(a){return esc(goodNews(a));}).join(', and ')+'.</p>';
+  if (!nw.length && !openUrgent) h+='<p>Everything else looks fine: there is enough stock for all open orders and nothing needs your attention.</p>';
+  else if (!nw.length && openUrgent) h+='<p>No new issues, but '+openUrgent+' urgent alert'+(openUrgent>1?'s are':' is')+' still open on the dashboard.</p>';
+  if (r.reorders.length) h+='<p>Suggested reorder: '+r.reorders.map(function(x){return x.qty+' × '+esc(x.r.name)+' ('+rp(x.cost)+')';}).join(', ')+'. You can create the purchase order from the Purchasing panel.</p>';
+  var rv=revenueStats(); h+='<p class="muted">Sales so far today: '+rp(rv.total)+' from '+rv.n+' order'+(rv.n===1?'':'s')+'.</p><p>Thanks,<br>Ops Assistant</p>';
+  var snippet=evs.map(function(e){return e.line.replace(/<[^>]+>/g,'');}).join(' ');
+  if (nw.length) snippet = shortAlert(nw[0])+'. '+snippet;
+  return {subject:subject, body:h, snippet:snippet, urgent:urgentNew.length>0, sev:urgentNew.length?urgentNew[0].sev:null};
+}
+function subjectFor(r){ return buildMessage(r).subject; }
 function addMessage(r){
-  var nw=r.alerts.filter(function(a){return a.isNew;});
-  var m={id:'m'+runNo, run:runNo, time:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}), subject:subjectFor(r), sev: nw.length?nw[0].sev:(r.resolved.length?'ok':'neutral'),
-    lines:summaryLines(r), nw:nw.map(function(a){return {sev:a.sev,t:a.t,act:a.act};}), rs:r.resolved.map(function(a){return a.t;}), trig:trigger.label, read:false};
+  var b=buildMessage(r);
+  var m={id:'m'+runNo, run:runNo, time:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}), subject:b.subject, snippet:b.snippet, body:b.body, urgent:b.urgent, sev:b.sev, read:false};
   m.fresh=true; inbox.unshift(m); selMsg = selMsg || null;
 }
 function renderInbox(){
@@ -1063,15 +1077,12 @@ function renderInbox(){
   $('inbox-count').textContent = inbox.length+' message'+(inbox.length===1?'':'s')+(unread?' · '+unread+' unread':'');
   $('inbox-list').innerHTML = inbox.map(function(m){
     var fr=m.fresh; m.fresh=false;
-    return '<li class="'+(m.read?'':'unread')+(fr?' flash':'')+'"><button type="button" data-msg="'+m.id+'" aria-current="'+(m.id===selMsg)+'"><span class="dot"></span><span class="from">Ops Automation · run #'+m.run+'</span><span class="tm">'+m.time+'</span><span></span><span class="subj">'+(m.sev!=='neutral'?'<span class="chip '+m.sev+'" style="margin-right:6px">'+(m.sev==='ok'?'resolved':m.sev)+'</span>':'')+esc(m.subject)+'</span></button></li>';
+    return '<li class="'+(m.read?'':'unread')+(fr?' flash':'')+'"><button type="button" data-msg="'+m.id+'" aria-current="'+(m.id===selMsg)+'"><span class="dot"></span><span class="from">Ops Assistant</span><span class="tm">'+m.time+'</span><span></span><span class="subj">'+(m.urgent?'<span class="chip '+m.sev+'" style="margin-right:6px">urgent</span>':'')+esc(m.subject)+'</span><span></span><span class="snip">'+esc(m.snippet)+'</span></button></li>';
   }).join('');
   if (!inbox.length){ $('inbox-list').innerHTML='<li class="muted small" style="padding:14px">No messages yet.</li>'; }
   var m = inbox.filter(function(x){return x.id===selMsg;})[0];
-  if (!m){ $('inbox-read').innerHTML='<p class="muted">Select a message to read it. Unread messages are in bold.</p>'; return; }
-  $('inbox-read').innerHTML='<div class="mh"><div class="xs muted">From: Ops Automation &lt;automation@homelygoods.example&gt; · To: Operations team · '+m.time+'</div><h4>'+esc(m.subject)+'</h4><div class="xs muted">Triggered by: '+esc(m.trig)+'</div></div>'+
-    (m.nw.length?'<h5>New alerts</h5>'+m.nw.map(function(a){return '<div style="margin:6px 0"><span class="chip '+a.sev+'">'+a.sev+'</span> '+esc(a.t)+'<div class="xs muted" style="margin-left:4px">→ '+esc(a.act)+'</div></div>';}).join(''):'')+
-    (m.rs.length?'<h5>Resolved</h5>'+m.rs.map(function(t){return '<div style="margin:6px 0"><span class="chip ok">resolved</span> '+esc(t)+'</div>';}).join(''):'')+
-    '<h5>Summary</h5><ul>'+m.lines.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul><p class="xs muted" style="margin-top:12px">All open alerts, the order queue and the reorder plan are below.</p>';
+  if (!m){ $('inbox-read').innerHTML='<p class="muted">Select a message to read it.</p>'; return; }
+  $('inbox-read').innerHTML='<div class="mh"><h4>'+esc(m.subject)+'</h4><div class="xs muted"><b style="color:var(--text)">Ops Assistant</b> &lt;ops@homelygoods.example&gt; · to Operations team · '+m.time+'</div></div><div class="mbody">'+m.body+'</div>';
 }
 $('inbox-list').addEventListener('click', function(e){ var b=e.target.closest('[data-msg]'); if (!b) return; selMsg=b.dataset.msg; F.read=true; inbox.forEach(function(m){ if (m.id===selMsg) m.read=true; }); renderInbox(); markSteps(); });
 function renderTables(){}
