@@ -405,7 +405,6 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
     <p class="label">Interactive demo · Workflow automation</p>
     <h1>E-commerce Ops Automation</h1>
     <p class="lead">Homely Goods is a fictional home and kitchen shop. Play both sides: order as a customer, then switch to the operations team and act on what the automation flags. Curious how it works? Step 3 shows the automation behind the scenes and how it's built.</p>
-    <p class="xs muted" style="margin-top:8px">Data: <a href="https://docs.google.com/spreadsheets/d/1oYTbA4tEs9ArdcFfk35_k9ebS9qH_FMXdp6v3bDZdNo/edit?usp=sharing" target="_blank" rel="noopener" style="color:var(--text);font-weight:500">Homely Goods source data in Google Sheets ↗</a> <span id="src-status"></span> · How it works: <a href="#wizard" data-go="3" style="color:var(--text);font-weight:500">automation, architecture &amp; tech stack →</a></p>
     <ol class="steps" id="steps" aria-label="Demo steps"></ol>
     <details class="wf" id="wf"><summary><span class="wf-title">See what you can do: 3 business workflows <span class="muted" style="font-weight:400">· order fulfilment, restocking, alerts</span></span><span class="wf-prog" id="wf-prog"></span></summary><div id="wf-body"></div></details>
   </div>
@@ -584,8 +583,6 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="nav-row"><button class="link" type="button" data-go="3">How did this happen? See the automation →</button><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="link" type="button" id="reset">Start over</button><button class="btn btn-lg" type="button" data-go="1">Place another order as a customer →</button></div></div>
     </div>
-
-    <p class="arch-link" id="arch-link">How is this built? <a href="#wizard" data-go="3">See the automation and tech stack →</a> · <a href="https://docs.google.com/spreadsheets/d/1oYTbA4tEs9ArdcFfk35_k9ebS9qH_FMXdp6v3bDZdNo/edit?usp=sharing" target="_blank" rel="noopener">Open the source data in Google Sheets ↗</a></p>
 
     <!-- Shared automation block (moved into each screen's slot) -->
     <div class="flowblock" id="flowblock">
@@ -1204,7 +1201,7 @@ function markSteps(){
 function go(n){
   if (running) return;
   if (n===2 && !unlocked){ var c=document.querySelector('.scard[data-go="1"]'); if (c){ c.classList.remove('nudge'); void c.offsetWidth; c.classList.add('nudge'); } $('cname').focus(); return; }
-  step=n; visited[n]=true; hideNextBar(); $('arch-link').hidden = n===3; $('toast').classList.remove('show');
+  step=n; visited[n]=true; hideNextBar(); $('toast').classList.remove('show');
   for (var i=1;i<=3;i++) $('screen-'+i).hidden = i!==n;
   if (n===2 && inbox.length && !inbox.some(function(m){return m.id===selMsg;})) selMsg=null;
   if (n===2 && inbox.length && (!inbox[0].read || !selMsg)){ selMsg=inbox[0].id; inbox[0].read=true; F.read=true; renderInbox(); }
